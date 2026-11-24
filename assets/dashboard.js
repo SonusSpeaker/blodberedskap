@@ -100,7 +100,7 @@
     getElement('kpi-donor-loss-note').textContent = `${configuration.comparisonYears.baselineYear} sammenliknet med ${configuration.comparisonYears.comparisonYear}`;
     getElement('kpi-units').textContent = collectedBlood ? utilities.formatBloodVolume(collectedBlood.value) : '–';
     getElement('kpi-units').classList.add('kpi-blood-value');
-    getElement('kpi-litres').textContent = collectedBlood ? `Fullblodstappinger · ${collectedBlood.year}` : 'Ingen data';
+    getElement('kpi-litres').textContent = collectedBlood ? `fullblodtappinger · ${collectedBlood.year}` : 'Ingen data';
     getElement('national-risk').textContent = recruitmentChange === null
       ? '⚪ Ukjent'
       : `${utilities.formatPercentage(recruitmentChange)} · ${recruitmentRisk.icon} ${recruitmentRisk.label}`;
@@ -263,7 +263,7 @@
       <div class="popup-stats">
         <div class="popup-stat"><b>${activeDonors ? utilities.formatNumber(activeDonors.value) : '–'}</b><span>Aktive blodgivere${activeDonors ? ` · ${activeDonors.year}` : ''}</span></div>
         <div class="popup-stat"><b>${newDonors ? utilities.formatNumber(newDonors.value) : '–'}</b><span>Nyrekruttering${newDonors ? ` · ${newDonors.year}` : ''}</span></div>
-        <div class="popup-stat"><b>${collectedBlood ? utilities.formatBloodVolume(collectedBlood.value) : '–'}</b><span>Fullblodstappinger${collectedBlood ? ` · ${collectedBlood.year}` : ''}</span></div>
+        <div class="popup-stat"><b>${collectedBlood ? utilities.formatBloodVolume(collectedBlood.value) : '–'}</b><span>fullblodtappinger${collectedBlood ? ` · ${collectedBlood.year}` : ''}</span></div>
       </div>
       <div class="popup-beredskap"><span>Beredskapsstatus</span><strong>${recruitmentRisk.icon} ${recruitmentRisk.label}</strong></div>
       <div class="popup-status">${utilities.getChangeLabel(recruitmentLoss, 'nyrekruttering')} ${recruitmentLoss === null ? '' : `${utilities.formatNumber(Math.abs(recruitmentLoss))} personer`} · ${configuration.comparisonYears.comparisonYear}–${configuration.comparisonYears.baselineYear}</div>
@@ -394,7 +394,7 @@
   [
     { canvasId: 'activeChart', metricName: 'Aktive blodgivere', label: 'Aktive blodgivere', color: configuration.chartColors.activeDonors },
     { canvasId: 'newChart', metricName: 'Nyrekruttering', label: 'Nye blodgivere', color: configuration.chartColors.newDonors },
-    { canvasId: 'collectionChart', metricName: 'Tappingsvolum', label: 'Fullblodstappinger', color: configuration.chartColors.collections }
+    { canvasId: 'collectionChart', metricName: 'Tappingsvolum', label: 'fullblodtappinger', color: configuration.chartColors.collections }
   ].forEach(metric => createLineChart(metric.canvasId, nationalStatistics, metric.metricName, metric.label, metric.color));
 
   const recruitmentMode = getElement('recruitment-mode');

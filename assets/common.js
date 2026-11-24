@@ -6,7 +6,7 @@
   const statisticsNavigationItems = [
     { id: 'active-donors', title: 'Aktive blodgivere', keywords: 'aktive givere blodgiver antall donor blodbank' },
     { id: 'new-donors', title: 'Nyrekruttering', keywords: 'nye givere rekruttering nyrekruttering førstegangsgiver' },
-    { id: 'collections', title: 'Tappingsvolum', keywords: 'tapping fullblodstappinger blod tappet volum blodposer blodenheter liter produksjon' },
+    { id: 'collections', title: 'Tappingsvolum', keywords: 'tapping fullblodtappinger blod tappet volum blodposer blodenheter liter produksjon' },
     { id: 'recruitment', title: 'Endringer i nyrekruttering', keywords: 'rekrutteringsfall oppgang nedgang prosent personer færre flere givere utvikling status' }
   ];
 

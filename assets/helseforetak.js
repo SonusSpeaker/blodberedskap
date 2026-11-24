@@ -88,7 +88,7 @@
     getElement('h-kpi-donor-loss-note').textContent = `${configuration.comparisonYears.baselineYear} sammenliknet med ${configuration.comparisonYears.comparisonYear}`;
     getElement('h-kpi-units').textContent = collectedBlood ? utilities.formatBloodVolume(collectedBlood.value) : '–';
     getElement('h-kpi-units').classList.add('kpi-blood-value');
-    getElement('h-kpi-litres').textContent = collectedBlood ? `Fullblodstappinger · ${collectedBlood.year}` : 'Ingen data';
+    getElement('h-kpi-litres').textContent = collectedBlood ? `fullblodtappinger · ${collectedBlood.year}` : 'Ingen data';
 
     function createLineChart(canvasId, metricName, metricLabel, lineColor) {
       const canvas = getElement(canvasId);
@@ -139,7 +139,7 @@
     [
       { canvasId: 'hActiveChart', metricName: 'Aktive blodgivere', label: 'Aktive blodgivere', color: configuration.chartColors.activeDonors },
       { canvasId: 'hNewChart', metricName: 'Nyrekruttering', label: 'Nyrekruttering', color: configuration.chartColors.newDonors },
-      { canvasId: 'hCollectionChart', metricName: 'Tappingsvolum', label: 'Fullblodstappinger', color: configuration.chartColors.collections }
+      { canvasId: 'hCollectionChart', metricName: 'Tappingsvolum', label: 'fullblodtappinger', color: configuration.chartColors.collections }
     ].forEach(metric => createLineChart(metric.canvasId, metric.metricName, metric.label, metric.color));
 
     const years = ['Aktive blodgivere', 'Nyrekruttering', 'Tappingsvolum']
