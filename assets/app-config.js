@@ -43,8 +43,7 @@
     timing: Object.freeze({
       mapPopupAfterFlightMilliseconds: 850,
       mapSizeRefreshMilliseconds: 150,
-      mapFlightSeconds: 0.8,
-      bloodDropCleanupGraceMilliseconds: 150
+      mapFlightSeconds: 0.8
     }),
     hospitalProfiles: Object.freeze({
       nationalProfileId: 'hele-landet-norge',
@@ -69,19 +68,6 @@
         maximumStartIntervalMilliseconds: 2000,
         animationDurationMilliseconds: 4000
       })
-    }),
-    bloodRain: Object.freeze({
-      enabledByDefault: true,
-      storageKey: 'blodberedskap.bloodRain.enabled',
-      imageUrl: './assets/blood.png',
-      minimumSpawnIntervalMilliseconds: 10,
-      maximumSpawnIntervalMilliseconds: 1000,
-      fallDurationMilliseconds: 6000,
-      minimumDropSizePixels: 32,
-      maximumDropSizePixels: 78,
-      minimumDropRotationDegrees: -1,
-      maximumDropRotationDegrees: 1,
-      horizontalPositionPercent: 100
     }),
     externalDependencies: Object.freeze({
       statisticsChartLibrary: Object.freeze({
