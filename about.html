@@ -17,13 +17,6 @@
       <span>/</span>
       <span>Om prosjektet</span>
     </div>
-    <section>
-      <span class="blood-rain-control-label">Visuell effekt<br></span>
-      <button id="blood-rain-toggle" class="blood-rain-toggle" type="button" aria-pressed="false" aria-label="Slå blodregn på eller av">
-        <span class="blood-rain-switch-track"><span class="blood-rain-switch-thumb"></span></span>
-        <span>Blodregn</span><span data-blood-rain-state>Av</span>
-      </button>
-    </section>
     <section class="about-body">
       <h1 class="about-title">«Når blodet tar slutt»</h1>
       <p class="about-text">
@@ -74,6 +67,13 @@
   <script src="./assets/app-config.js"></script>
   <script src="./assets/shared-data.js"></script>
   <script src="./assets/common.js"></script>
-  <script src="./assets/blood-rain.js"></script>
+  <script>
+  const sendHeight = () =>
+    parent.postMessage(
+      { type: 'amedia:mnemonic-iframe-resize', value: document.documentElement.scrollHeight },
+      '*'
+    );
+  new ResizeObserver(sendHeight).observe(document.documentElement);
+  </script>
 </body>
 </html>

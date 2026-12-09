@@ -62,25 +62,25 @@
     const recruitmentRisk = utilities.getRecruitmentRisk(recruitmentChange);
     const riskElement = getElement('hospital-risk');
     riskElement.className = `risk-pill risk-${recruitmentRisk.key}`;
-    riskElement.innerHTML = `<span>${recruitmentRisk.icon}</span><span>${recruitmentRisk.label}</span>`;
-    getElement('beredskap-value').textContent = `${recruitmentRisk.icon} ${recruitmentRisk.label}`;
+    riskElement.innerHTML = `<span>${recruitmentRisk.label}</span>`;
+    getElement('beredskap-value').textContent = `${recruitmentRisk.label}`;
     getElement('beredskap-rule').textContent = utilities.createRecruitmentThresholdDescription(profileStatistics);
     getElement('recruitment-summary').textContent = recruitmentChange === null ? 'Kan ikke beregnes' : utilities.formatPercentage(recruitmentChange);
     getElement('recruitment-detail').textContent = recruitmentLoss === null
       ? `Mangler sammenlignbare tall for ${configuration.comparisonYears.comparisonYear} og ${configuration.comparisonYears.baselineYear}.`
-      : `${utilities.getChangeLabel(recruitmentLoss, 'nyrekruttering')}: ${utilities.formatNumber(Math.abs(recruitmentLoss))} personer · ${configuration.comparisonYears.baselineYear} sammenliknet med ${configuration.comparisonYears.comparisonYear}.`;
+      : `${utilities.getChangeLabel(recruitmentLoss, 'nye blodgivere')}: ${utilities.formatNumber(Math.abs(recruitmentLoss))} personer · ${configuration.comparisonYears.baselineYear} sammenliknet med ${configuration.comparisonYears.comparisonYear}.`;
     getElement('beredskapsnotat-value').textContent = profileStatistics.Beredskapsnotat || 'Ikke oppgitt';
     getElement('supply-line').textContent = profileStatistics.Forsyningslinje || 'Ikke oppgitt';
     getElement('supply-detail').textContent = ' fra Direktoratet for medisinske produkter (DMP).';
 
     const activeDonors = utilities.getLatestValue(profileStatistics, 'Aktive blodgivere');
-    const newDonors = utilities.getLatestValue(profileStatistics, 'Nyrekruttering');
+    const newDonors = utilities.getLatestValue(profileStatistics, 'Nye blodgivere');
     const collectedBlood = utilities.getLatestValue(profileStatistics, 'Tappingsvolum');
     getElement('h-kpi-active').textContent = activeDonors ? utilities.formatNumber(activeDonors.value) : '–';
     getElement('h-kpi-active-note').textContent = activeDonors ? `År ${activeDonors.year} · personer` : 'Ingen data';
     getElement('h-kpi-new').textContent = newDonors ? utilities.formatNumber(newDonors.value) : '–';
     getElement('h-kpi-new-note').textContent = newDonors ? `År ${newDonors.year} · personer` : 'Ingen data';
-    getElement('h-kpi-recruitment-loss-label').textContent = utilities.getChangeLabel(recruitmentLoss, 'nyrekruttering');
+    getElement('h-kpi-recruitment-loss-label').textContent = utilities.getChangeLabel(recruitmentLoss, 'nye blodgivere');
     getElement('h-kpi-recruitment-loss').textContent = recruitmentLoss === null ? '–' : utilities.formatNumber(Math.abs(recruitmentLoss));
     getElement('h-kpi-recruitment-loss-note').textContent = `${configuration.comparisonYears.baselineYear} sammenliknet med ${configuration.comparisonYears.comparisonYear}`;
     getElement('h-kpi-donor-loss-label').textContent = utilities.getChangeLabel(donorLoss, 'aktive blodgivere');
@@ -138,11 +138,11 @@
     }
     [
       { canvasId: 'hActiveChart', metricName: 'Aktive blodgivere', label: 'Aktive blodgivere', color: configuration.chartColors.activeDonors },
-      { canvasId: 'hNewChart', metricName: 'Nyrekruttering', label: 'Nyrekruttering', color: configuration.chartColors.newDonors },
+      { canvasId: 'hNewChart', metricName: 'Nye blodgivere', label: 'Nye blodgivere', color: configuration.chartColors.newDonors },
       { canvasId: 'hCollectionChart', metricName: 'Tappingsvolum', label: 'fullblodtappinger', color: configuration.chartColors.collections }
     ].forEach(metric => createLineChart(metric.canvasId, metric.metricName, metric.label, metric.color));
 
-    const years = ['Aktive blodgivere', 'Nyrekruttering', 'Tappingsvolum']
+    const years = ['Aktive blodgivere', 'Nye blodgivere', 'Tappingsvolum']
       .flatMap(metric => Object.keys(profileStatistics[metric] || {}).map(Number)).filter(Number.isFinite);
     if (years.length) getElement('data-period').textContent = `Dataperiode i denne profilen: ${Math.min(...years)}–${Math.max(...years)}.`;
   } catch (error) {

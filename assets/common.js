@@ -5,9 +5,9 @@
   const searchLimits = window.APP_CONFIG.search;
   const statisticsNavigationItems = [
     { id: 'active-donors', title: 'Aktive blodgivere', keywords: 'aktive givere blodgiver antall donor blodbank' },
-    { id: 'new-donors', title: 'Nyrekruttering', keywords: 'nye givere rekruttering nyrekruttering førstegangsgiver' },
+    { id: 'new-donors', title: 'Nye blodgivere', keywords: 'nye givere rekruttering nye blodgivere førstegangsgiver' },
     { id: 'collections', title: 'Tappingsvolum', keywords: 'tapping fullblodtappinger blod tappet volum blodposer blodenheter liter produksjon' },
-    { id: 'recruitment', title: 'Endringer i nyrekruttering', keywords: 'rekrutteringsfall oppgang nedgang prosent personer færre flere givere utvikling status' }
+    { id: 'recruitment', title: 'Endringer i nye blodgivere', keywords: 'rekrutteringsfall oppgang nedgang prosent personer færre flere givere utvikling status' }
   ];
 
   function escapeHtml(value) {
@@ -103,7 +103,7 @@
         <nav class="nav-links" aria-label="Hovedmeny">
           <a class="nav-link ${pageName === 'home' ? 'active' : ''}" href="./">Hjem</a>
           <div class="nav-dropdown">
-            <button class="nav-button" id="stats-menu-button" type="button" aria-expanded="false">Statistikker <span aria-hidden="true">⌄</span></button>
+            <button class="nav-button" id="stats-menu-button" type="button" aria-expanded="false">Statistikker</button>
             <div class="nav-menu" id="stats-menu" hidden>${statisticsNavigationItems.map(statistic => `<a href="${pageName === 'about' ? `./#${statistic.id}` : `#${statistic.id}`}" data-statistic-id="${statistic.id}">${statistic.title}</a>`).join('')}</div>
           </div>
           <a class="nav-link ${pageName === 'about' ? 'active' : ''}" href="./about.html">Om prosjektet</a>
@@ -111,8 +111,8 @@
         <div class="nav-search-wrap">
           <span class="nav-search-icon" aria-hidden="true">⌕</span>
           <label class="sr-only" for="global-search">Søk på hele nettstedet</label>
-          <input class="nav-search" type="search" id="global-search" placeholder="Søk etter sykehus, helseforetak eller region …" autocomplete="off">
-          <kbd>/</kbd><div class="suggestions" id="global-search-results" hidden></div>
+          <input class="nav-search" type="search" id="global-search" placeholder="Søk på hele nettsteded" autocomplete="off">
+          <div class="suggestions" id="global-search-results" hidden></div>
         </div>
       </div>`;
 

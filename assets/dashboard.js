@@ -81,7 +81,7 @@
 
   function updateNationalSummary() {
     const activeDonors = utilities.getLatestValue(nationalStatistics, 'Aktive blodgivere');
-    const newDonors = utilities.getLatestValue(nationalStatistics, 'Nyrekruttering');
+    const newDonors = utilities.getLatestValue(nationalStatistics, 'Nye blodgivere');
     const collectedBlood = utilities.getLatestValue(nationalStatistics, 'Tappingsvolum');
     const recruitmentChange = utilities.calculateRecruitmentChange(nationalStatistics);
     const recruitmentLoss = utilities.calculateRecruitmentLoss(nationalStatistics);
@@ -92,7 +92,7 @@
     getElement('kpi-active-note').textContent = activeDonors ? `År ${activeDonors.year} · personer` : 'Ingen data';
     getElement('kpi-new').textContent = newDonors ? utilities.formatNumber(newDonors.value) : '–';
     getElement('kpi-new-note').textContent = newDonors ? `År ${newDonors.year} · personer` : 'Ingen data';
-    getElement('kpi-recruitment-loss-label').textContent = utilities.getChangeLabel(recruitmentLoss, 'nyrekruttering');
+    getElement('kpi-recruitment-loss-label').textContent = utilities.getChangeLabel(recruitmentLoss, 'nye blodgivere');
     getElement('kpi-recruitment-loss').textContent = recruitmentLoss === null ? '–' : utilities.formatNumber(Math.abs(recruitmentLoss));
     getElement('kpi-recruitment-loss-note').textContent = `${configuration.comparisonYears.baselineYear} sammenliknet med ${configuration.comparisonYears.comparisonYear}`;
     getElement('kpi-donor-loss-label').textContent = utilities.getChangeLabel(donorLoss, 'aktive blodgivere');
@@ -102,8 +102,8 @@
     getElement('kpi-units').classList.add('kpi-blood-value');
     getElement('kpi-litres').textContent = collectedBlood ? `fullblodtappinger · ${collectedBlood.year}` : 'Ingen data';
     getElement('national-risk').textContent = recruitmentChange === null
-      ? '⚪ Ukjent'
-      : `${utilities.formatPercentage(recruitmentChange)} · ${recruitmentRisk.icon} ${recruitmentRisk.label}`;
+      ? 'Ukjent'
+      : `${utilities.formatPercentage(recruitmentChange)} · ${recruitmentRisk.label}`;
     getElement('national-risk-detail').textContent = utilities.createRecruitmentThresholdDescription(nationalStatistics);
     getElement('national-beredskapsnotat').textContent = nationalStatistics.Beredskapsnotat || 'Ikke oppgitt';
     getElement('national-forsyningslinje').textContent = nationalStatistics.Forsyningslinje || 'Ikke oppgitt';
@@ -251,7 +251,7 @@
     const recruitmentLoss = utilities.calculateRecruitmentLoss(statistics);
     const recruitmentRisk = utilities.getRecruitmentRisk(recruitmentChange);
     const activeDonors = utilities.getLatestValue(statistics, 'Aktive blodgivere');
-    const newDonors = utilities.getLatestValue(statistics, 'Nyrekruttering');
+    const newDonors = utilities.getLatestValue(statistics, 'Nye blodgivere');
     const collectedBlood = utilities.getLatestValue(statistics, 'Tappingsvolum');
     const reportsForWholeFacility = hospital.usesHealthFacilityStatistics && hospital.healthFacilityMemberCount > 1;
     const popupElement = document.createElement('div');
@@ -262,11 +262,11 @@
       ${reportsForWholeFacility ? `<div class="reporting-source-notice"><strong>Rapporteres på helseforetaksnivå</strong><span>Tallene nedenfor gjelder hele ${escapeHtml(hospital.healthFacilityName)}, ikke bare dette sykehuset.</span></div>` : ''}
       <div class="popup-stats">
         <div class="popup-stat"><b>${activeDonors ? utilities.formatNumber(activeDonors.value) : '–'}</b><span>Aktive blodgivere${activeDonors ? ` · ${activeDonors.year}` : ''}</span></div>
-        <div class="popup-stat"><b>${newDonors ? utilities.formatNumber(newDonors.value) : '–'}</b><span>Nyrekruttering${newDonors ? ` · ${newDonors.year}` : ''}</span></div>
+        <div class="popup-stat"><b>${newDonors ? utilities.formatNumber(newDonors.value) : '–'}</b><span>Nye blodgivere${newDonors ? ` · ${newDonors.year}` : ''}</span></div>
         <div class="popup-stat"><b>${collectedBlood ? utilities.formatBloodVolume(collectedBlood.value) : '–'}</b><span>fullblodtappinger${collectedBlood ? ` · ${collectedBlood.year}` : ''}</span></div>
       </div>
-      <div class="popup-beredskap"><span>Beredskapsstatus</span><strong>${recruitmentRisk.icon} ${recruitmentRisk.label}</strong></div>
-      <div class="popup-status">${utilities.getChangeLabel(recruitmentLoss, 'nyrekruttering')} ${recruitmentLoss === null ? '' : `${utilities.formatNumber(Math.abs(recruitmentLoss))} personer`} · ${configuration.comparisonYears.comparisonYear}–${configuration.comparisonYears.baselineYear}</div>
+      <div class="popup-beredskap"><span>Beredskapsstatus</span><strong>${recruitmentRisk.label}</strong></div>
+      <div class="popup-status">${utilities.getChangeLabel(recruitmentLoss, 'nye blodgivere')} ${recruitmentLoss === null ? '' : `${utilities.formatNumber(Math.abs(recruitmentLoss))} personer`} · ${configuration.comparisonYears.comparisonYear}–${configuration.comparisonYears.baselineYear}</div>
       <button class="popup-view" type="button">${reportsForWholeFacility ? `Vis statistikk for ${escapeHtml(hospital.healthFacilityName)} ↗` : 'Vis mer om sykehuset ↗'}</button>`;
 
     popupElement.querySelector('.popup-view').addEventListener('click', () => {
@@ -393,7 +393,7 @@
   updateNationalSummary();
   [
     { canvasId: 'activeChart', metricName: 'Aktive blodgivere', label: 'Aktive blodgivere', color: configuration.chartColors.activeDonors },
-    { canvasId: 'newChart', metricName: 'Nyrekruttering', label: 'Nye blodgivere', color: configuration.chartColors.newDonors },
+    { canvasId: 'newChart', metricName: 'Nye blodgivere', label: 'Nye blodgivere', color: configuration.chartColors.newDonors },
     { canvasId: 'collectionChart', metricName: 'Tappingsvolum', label: 'fullblodtappinger', color: configuration.chartColors.collections }
   ].forEach(metric => createLineChart(metric.canvasId, nationalStatistics, metric.metricName, metric.label, metric.color));
 

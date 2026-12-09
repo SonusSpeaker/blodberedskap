@@ -19,23 +19,7 @@
       "2024": 86885,
       "2025": 85309
     },
-    "Nyrekruttering": {
-      "1999": 12273,
-      "2000": 12061,
-      "2001": 10676,
-      "2002": 12814,
-      "2003": 13853,
-      "2004": 14744,
-      "2005": 16185,
-      "2006": 14939,
-      "2007": 12191,
-      "2008": 13916,
-      "2009": 14136,
-      "2010": 23652,
-      "2011": 17940,
-      "2012": 16589,
-      "2013": 15593,
-      "2014": 15713,
+    "Nye blodgivere": {
       "2015": 20814,
       "2016": 19031,
       "2017": 19032,
@@ -62,21 +46,6 @@
       "2025": 154939
     },
     "Totale tappinger": {
-      "2000": 195424,
-      "2001": 199730,
-      "2002": 201607,
-      "2003": 209253,
-      "2004": 214278,
-      "2005": 210717,
-      "2006": 213629,
-      "2007": 215278,
-      "2008": 217425,
-      "2009": 219815,
-      "2010": 219661,
-      "2011": 217425,
-      "2012": 213031,
-      "2013": 208383,
-      "2014": 204065,
       "2015": 202635,
       "2016": 200888,
       "2017": 193720,
@@ -90,7 +59,7 @@
       "2025": 175428
     },
     "Historiske datamerknader": [
-      "Nyrekruttering: nasjonale tall fra 1999. Tallet for 2022 er den reviderte verdien 17 219 i senere årsrapporter.",
+      "Nye blodgivere: nasjonale tall fra 1999. Tallet for 2022 er den reviderte verdien 17 219 i senere årsrapporter.",
       "Totale tappinger: nasjonale tall fra 2000; omfatter fullblod og aferese og er derfor ikke det samme som Tappingsvolum.",
       "Tappingsvolum er fortsatt fullblodtappinger alene. Det er ikke fylt inn eldre tall fra figurer som ikke oppgir eksakte verdier.",
       "Aktive blodgivere før 2015 er vist som figurhistorikk i 2015-rapporten, men uten eksakte tall i de nasjonale tabellene; derfor er de ikke anslått her."
@@ -123,7 +92,7 @@
         "2024": 3360,
         "2025": 3163
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 800,
         "2016": 844,
         "2017": 868,
@@ -177,7 +146,7 @@
         "2024": 428,
         "2025": 392
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 196,
         "2016": 162,
         "2017": 168,
@@ -231,7 +200,7 @@
         "2024": 658,
         "2025": 802
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 196,
         "2016": 215,
         "2017": 203,
@@ -285,7 +254,7 @@
         "2024": 2265,
         "2025": 2069
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 622,
         "2016": 543,
         "2017": 618,
@@ -339,7 +308,7 @@
         "2024": 335,
         "2025": 341
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 79,
         "2016": 37,
         "2017": 12,
@@ -393,7 +362,7 @@
         "2024": 117,
         "2025": 197
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 30,
         "2016": 39,
         "2017": 55,
@@ -426,7 +395,7 @@
       "Helseregion": "Helse Nord RHF",
       "Breddegrad": 66.0217,
       "Lengdegrad": 12.6317,
-      "Beredskapsnotat": "STØRST FRAFALL I NORGE: -90,9% fall i nyrekruttering fra 121 til 11 givere.",
+      "Beredskapsnotat": "STØRST FRAFALL I NORGE: -90,9% fall i nye blodgivere fra 121 til 11 givere.",
       "Forsyningslinje": "Nordlandssykehuset Bodø / St. Olavs hospital",
       "Navn": "Helgelandssykehuset Sandnessjøen",
       "Helseforetak": "Helgelandssykehuset HF",
@@ -447,7 +416,7 @@
         "2024": 331,
         "2025": 340
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 121,
         "2016": 81,
         "2017": 58,
@@ -501,7 +470,7 @@
         "2024": 725,
         "2025": 742
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 110,
         "2016": 82,
         "2017": 64,
@@ -555,7 +524,7 @@
         "2024": 585,
         "2025": 585
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 99,
         "2016": 85,
         "2017": 97,
@@ -609,7 +578,7 @@
         "2024": 396,
         "2025": 396
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 66,
         "2016": 66,
         "2017": 55,
@@ -663,7 +632,7 @@
         "2024": null,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": null,
         "2016": null,
         "2017": null,
@@ -717,7 +686,7 @@
         "2024": null,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": null,
         "2016": null,
         "2017": null,
@@ -771,7 +740,7 @@
         "2024": null,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": null,
         "2016": null,
         "2017": null,
@@ -825,7 +794,7 @@
         "2024": null,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": null,
         "2016": null,
         "2017": null,
@@ -879,7 +848,7 @@
         "2024": null,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": null,
         "2016": null,
         "2017": null,
@@ -933,7 +902,7 @@
         "2024": null,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": null,
         "2016": null,
         "2017": null,
@@ -987,7 +956,7 @@
         "2024": null,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": null,
         "2016": null,
         "2017": null,
@@ -1020,7 +989,7 @@
       "Helseregion": "Helse Vest RHF",
       "Breddegrad": 61.456771,
       "Lengdegrad": 5.888345,
-      "Beredskapsnotat": "Hovedsykehus i Sogn og Fjordane. -70,2% fall i nyrekruttering",
+      "Beredskapsnotat": "Hovedsykehus i Sogn og Fjordane. -70,2% fall i nye blodgivere",
       "Forsyningslinje": "Haukeland universitetssjukehus (Traumesenter)",
       "Navn": "Førde sentralsjukehus (Helse Førde)",
       "Helseforetak": "Helse Førde HF",
@@ -1041,7 +1010,7 @@
         "2024": null,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": null,
         "2016": null,
         "2017": null,
@@ -1095,7 +1064,7 @@
         "2024": null,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": null,
         "2016": null,
         "2017": null,
@@ -1149,7 +1118,7 @@
         "2024": null,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": null,
         "2016": null,
         "2017": null,
@@ -1203,7 +1172,7 @@
         "2024": null,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": null,
         "2016": null,
         "2017": null,
@@ -1257,7 +1226,7 @@
         "2024": null,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": null,
         "2016": null,
         "2017": null,
@@ -1311,7 +1280,7 @@
         "2024": null,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": null,
         "2016": null,
         "2017": null,
@@ -1365,7 +1334,7 @@
         "2024": null,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": null,
         "2016": null,
         "2017": null,
@@ -1419,7 +1388,7 @@
         "2024": null,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": null,
         "2016": null,
         "2017": null,
@@ -1473,7 +1442,7 @@
         "2024": null,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": null,
         "2016": null,
         "2017": null,
@@ -1527,7 +1496,7 @@
         "2024": null,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": null,
         "2016": null,
         "2017": null,
@@ -1581,7 +1550,7 @@
         "2024": null,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": null,
         "2016": null,
         "2017": null,
@@ -1635,7 +1604,7 @@
         "2024": null,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": null,
         "2016": null,
         "2017": null,
@@ -1689,7 +1658,7 @@
         "2024": null,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": null,
         "2016": null,
         "2017": null,
@@ -1743,7 +1712,7 @@
         "2024": null,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": null,
         "2016": null,
         "2017": null,
@@ -1776,7 +1745,7 @@
       "Helseregion": "Helse Sør-Øst RHF",
       "Breddegrad": 59.272328,
       "Lengdegrad": 10.417905,
-      "Beredskapsnotat": "Tønsberg. Stor regional blodbank, -58,1% fall i nyrekruttering",
+      "Beredskapsnotat": "Tønsberg. Stor regional blodbank, -58,1% fall i nye blodgivere",
       "Forsyningslinje": "Ullevål sykehus (Traumesenter)",
       "Navn": "Sykehuset i Vestfold HF (Tønsberg)",
       "Helseforetak": "Sykehuset i Vestfold HF",
@@ -1797,7 +1766,7 @@
         "2024": null,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": null,
         "2016": null,
         "2017": null,
@@ -1851,7 +1820,7 @@
         "2024": null,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 408,
         "2016": 427,
         "2017": null,
@@ -1905,7 +1874,7 @@
         "2024": null,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": null,
         "2016": null,
         "2017": null,
@@ -1959,7 +1928,7 @@
         "2024": null,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": null,
         "2016": null,
         "2017": null,
@@ -2013,7 +1982,7 @@
         "2024": null,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": null,
         "2016": null,
         "2017": null,
@@ -2067,7 +2036,7 @@
         "2024": 1845,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 640,
         "2016": 501,
         "2017": 563,
@@ -2121,7 +2090,7 @@
         "2024": 1394,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 308,
         "2016": 299,
         "2017": 269,
@@ -2175,7 +2144,7 @@
         "2024": 231,
         "2025": 223
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 3,
         "2016": 37,
         "2017": 80,
@@ -2229,7 +2198,7 @@
         "2024": 204,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 49,
         "2016": 45,
         "2017": 72,
@@ -2283,7 +2252,7 @@
         "2024": null,
         "2025": null
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 52,
         "2016": 35,
         "2017": null,
@@ -2344,7 +2313,7 @@
         "2024": 4446,
         "2025": 4357
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 1192,
         "2016": 1221,
         "2017": 1239,
@@ -2402,7 +2371,7 @@
         "2024": 2717,
         "2025": 2607
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 731,
         "2016": 619,
         "2017": 685,
@@ -2460,7 +2429,7 @@
         "2024": 1287,
         "2025": 1305
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 234,
         "2016": 200,
         "2017": 202,
@@ -2516,7 +2485,7 @@
         "2024": 981,
         "2025": 981
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 165,
         "2016": 151,
         "2017": 152,
@@ -2570,7 +2539,7 @@
         "2024": 7211,
         "2025": 6407
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 2446,
         "2016": 2062,
         "2017": 1534,
@@ -2626,7 +2595,7 @@
         "2024": 2077,
         "2025": 2018
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 295,
         "2016": 368,
         "2017": 352,
@@ -2684,7 +2653,7 @@
         "2024": 4652,
         "2025": 3992
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 923,
         "2016": 853,
         "2017": 868,
@@ -2738,7 +2707,7 @@
         "2024": 4276,
         "2025": 4412
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 1492,
         "2016": 1127,
         "2017": 1002,
@@ -2796,7 +2765,7 @@
         "2024": 2264,
         "2025": 2357
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 312,
         "2016": 393,
         "2017": 365,
@@ -2852,7 +2821,7 @@
         "2024": 9414,
         "2025": 9167
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 1920,
         "2016": 1452,
         "2017": 1617,
@@ -2906,7 +2875,7 @@
         "2024": 1418,
         "2025": 1406
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 285,
         "2016": 248,
         "2017": 206,
@@ -2960,7 +2929,7 @@
         "2024": 16041,
         "2025": 16893
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 3733,
         "2016": 3838,
         "2017": 3154,
@@ -3016,7 +2985,7 @@
         "2024": 6069,
         "2025": 5830
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 1616,
         "2016": 1353,
         "2017": 2582,
@@ -3070,7 +3039,7 @@
         "2024": 6574,
         "2025": 6366
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 825,
         "2016": 942,
         "2017": 1184,
@@ -3130,7 +3099,7 @@
         "2024": 4251,
         "2025": 4178
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 1055,
         "2016": 938,
         "2017": 819,
@@ -3188,7 +3157,7 @@
         "2024": 5085,
         "2025": 4974
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 1277,
         "2016": 1277,
         "2017": 1049,
@@ -3242,7 +3211,7 @@
         "2024": 2371,
         "2025": 2387
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 887,
         "2016": 682,
         "2017": 675,
@@ -3298,7 +3267,7 @@
         "2024": 2308,
         "2025": 2276
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 460,
         "2016": 462,
         "2017": 443,
@@ -3356,7 +3325,7 @@
         "2024": 3443,
         "2025": 3396
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 997,
         "2016": 845,
         "2017": 904,
@@ -3450,7 +3419,7 @@
         "2024": 46142,
         "2025": 46300
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 10850,
         "2016": 10337,
         "2017": 10810,
@@ -3520,7 +3489,7 @@
         "2024": 17372,
         "2025": 17342
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 4009,
         "2016": 3220,
         "2017": 3190,
@@ -3587,7 +3556,7 @@
         "2024": 13940,
         "2025": 12417
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 3664,
         "2016": 3283,
         "2017": 2754,
@@ -3665,7 +3634,7 @@
         "2024": 9431,
         "2025": 9250
       },
-      "Nyrekruttering": {
+      "Nye blodgivere": {
         "2015": 2291,
         "2016": 2191,
         "2017": 2278,

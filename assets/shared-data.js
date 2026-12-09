@@ -10,7 +10,7 @@
   const litreFormatter = new Intl.NumberFormat(configuration.formatting.numberLocale, {
     maximumFractionDigits: configuration.formatting.maximumLitresFractionDigits
   });
-  const statisticNames = ['Aktive blodgivere', 'Nyrekruttering', 'Tappingsvolum'];
+  const statisticNames = ['Aktive blodgivere', 'Nye blodgivere', 'Tappingsvolum'];
 
   function formatNumber(value) {
     return numberFormatter.format(value).replace(' ', '.').replace('−', '− ');
@@ -74,15 +74,15 @@
   }
 
   function calculateRecruitmentChange(statisticsRecord) {
-    const recent = getYearValue(statisticsRecord, 'Nyrekruttering', comparisonYears.baselineYear);
-    const earlier = getYearValue(statisticsRecord, 'Nyrekruttering', comparisonYears.comparisonYear);
+    const recent = getYearValue(statisticsRecord, 'Nye blodgivere', comparisonYears.baselineYear);
+    const earlier = getYearValue(statisticsRecord, 'Nye blodgivere', comparisonYears.comparisonYear);
     if (earlier === null || recent === null || earlier === 0) return null;
     return ((recent - earlier) / earlier) * 100;
   }
 
   function calculateRecruitmentLoss(statisticsRecord) {
-    const recent = getYearValue(statisticsRecord, 'Nyrekruttering', comparisonYears.baselineYear);
-    const earlier = getYearValue(statisticsRecord, 'Nyrekruttering', comparisonYears.comparisonYear);
+    const recent = getYearValue(statisticsRecord, 'Nye blodgivere', comparisonYears.baselineYear);
+    const earlier = getYearValue(statisticsRecord, 'Nye blodgivere', comparisonYears.comparisonYear);
     if (earlier === null || recent === null) return null;
     return earlier - recent;
   }
@@ -103,28 +103,28 @@
 
   function getRecruitmentRisk(recruitmentChange) {
     if (recruitmentChange === null || !Number.isFinite(recruitmentChange)) {
-      return { key: 'unknown', icon: '⚪', label: 'Ukjent', explanation: 'Mangler sammenlignbare årstall' };
+      return { key: 'unknown', label: 'Ukjent', explanation: 'Mangler sammenlignbare årstall' };
     }
     if (recruitmentChange <= -recruitmentThresholds.severeDeclinePercent) {
-      return { key: 'red', icon: '🔴', label: 'Rød', explanation: `${recruitmentThresholds.severeDeclinePercent} % eller mer fall` };
+      return { key: 'red', label: 'Rød', explanation: `${recruitmentThresholds.severeDeclinePercent} % eller mer fall` };
     }
     if (recruitmentChange <= -recruitmentThresholds.moderateDeclinePercent) {
-      return { key: 'yellow', icon: '🟡', label: 'Gul', explanation: `${recruitmentThresholds.moderateDeclinePercent}–${(recruitmentThresholds.severeDeclinePercent - 0.1).toFixed(1).replace('.', ',')} % fall` };
+      return { key: 'yellow', label: 'Gul', explanation: `${recruitmentThresholds.moderateDeclinePercent}–${(recruitmentThresholds.severeDeclinePercent - 0.1).toFixed(1).replace('.', ',')} % fall` };
     }
-    return { key: 'green', icon: '🟢', label: 'Grønn', explanation: `Under ${recruitmentThresholds.moderateDeclinePercent} % fall` };
+    return { key: 'green', label: 'Grønn', explanation: `Under ${recruitmentThresholds.moderateDeclinePercent} % fall` };
   }
 
   function createRecruitmentThresholdDescription(statisticsRecord) {
-    const recent = getYearValue(statisticsRecord, 'Nyrekruttering', comparisonYears.baselineYear);
-    const earlier = getYearValue(statisticsRecord, 'Nyrekruttering', comparisonYears.comparisonYear);
+    const recent = getYearValue(statisticsRecord, 'Nye blodgivere', comparisonYears.baselineYear);
+    const earlier = getYearValue(statisticsRecord, 'Nye blodgivere', comparisonYears.comparisonYear);
     const hasComparableYears = earlier !== null && recent !== null;
     const yearSummary = hasComparableYears
-      ? `Status beregnet fra nyrekruttering i ${comparisonYears.comparisonYear} (${formatNumber(earlier)}) og ${comparisonYears.baselineYear} (${formatNumber(recent)}).`
+      ? `Status beregnet fra nye blodgivere i ${comparisonYears.comparisonYear} (${formatNumber(earlier)}) og ${comparisonYears.baselineYear} (${formatNumber(recent)}).`
       : `Status kan ikke beregnes fordi tall for ${comparisonYears.comparisonYear} eller ${comparisonYears.baselineYear} mangler.`;
     const moderateThreshold = recruitmentThresholds.moderateDeclinePercent;
     const finalYellowThreshold = (recruitmentThresholds.severeDeclinePercent - 0.1).toFixed(1).replace('.', ',');
     const severeThreshold = recruitmentThresholds.severeDeclinePercent;
-    return `🟢 Grønn · under ${moderateThreshold} % fall | 🟡 Gul · ${moderateThreshold}–${finalYellowThreshold} % fall | 🔴 Rød · ${severeThreshold} % eller mer fall | ${yearSummary}`;
+    return `Grønn · under ${moderateThreshold} % fall | Gul · ${moderateThreshold}–${finalYellowThreshold} % fall | Rød · ${severeThreshold} % eller mer fall | ${yearSummary}`;
   }
 
   function createAverageStatistics(hospitals, healthFacilities) {
