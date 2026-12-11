@@ -92,10 +92,9 @@
     return recent - earlier
   }
 
-  function getChangeLabel(loss, subject) {
-    if (loss === null || !Number.isFinite(loss)) return `Kan ikke beregne endring i ${subject}`;
-    if (loss > 0) return `Nedgang i ${subject}`;
-    if (loss < 0) return `Oppgang i ${subject}`;
+  function getChangeLabel(change, subject) {
+    if (change === null || !Number.isFinite(change)) return `Kan ikke beregne endring i ${subject}`;
+    if (change != 0) return `Endring i ${subject}:`;
     return `Ingen endring i ${subject}`;
   }
 

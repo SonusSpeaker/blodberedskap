@@ -260,7 +260,7 @@
         <div class="popup-stat"><b>${collectedBlood ? utilities.formatBloodVolume(collectedBlood.value) : '–'}</b><span>fullblodtappinger${collectedBlood ? ` · ${collectedBlood.year}` : ''}</span></div>
       </div>
       <div class="popup-beredskap"><span>Beredskapsstatus</span><strong>${recruitmentRisk.label}</strong></div>
-      <div class="popup-status">${utilities.getChangeLabel(recruitmentLoss, 'nye blodgivere')} ${recruitmentLoss === null ? '' : `${utilities.formatNumber(Math.abs(recruitmentLoss))} personer`} · ${configuration.comparisonYears.comparisonYear}–${configuration.comparisonYears.baselineYear}</div>
+      <div class="popup-status">${utilities.getChangeLabel(recruitmentLoss, 'nye blodgivere')} ${recruitmentLoss === null ? '' : `${utilities.formatChange(recruitmentLoss)} personer`} · ${configuration.comparisonYears.comparisonYear}–${configuration.comparisonYears.baselineYear}</div>
       <button class="popup-view" type="button">${reportsForWholeFacility ? `Vis statistikk for ${escapeHtml(hospital.healthFacilityName)} ↗` : 'Vis mer om sykehuset ↗'}</button>`;
 
     popupElement.querySelector('.popup-view').addEventListener('click', () => {
