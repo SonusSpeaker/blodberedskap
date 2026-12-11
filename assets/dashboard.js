@@ -177,7 +177,7 @@
     const rows = getUniqueComparisonRecords().map(record => {
       const value = mode === 'percentage'
         ? utilities.calculateRecruitmentChange(record.statistics)
-        : utilities.calculateRecruitmentLoss(record.statistics);
+        : utilities.calculateStatisticChange(record.statistics, 'Nye blodgivere');
       return { name: record.name, value };
     }).filter(row => row.value !== null)
       .sort((first, second) => mode === 'percentage' ? first.value - second.value : second.value - first.value);
@@ -242,7 +242,7 @@
   function createHospitalPopup(hospital) {
     const statistics = hospital.statistics;
     const recruitmentChange = utilities.calculateRecruitmentChange(statistics);
-    const recruitmentLoss = utilities.calculateRecruitmentLoss(statistics);
+    const recruitmentLoss = utilities.calculateStatisticChange(statistics, 'Nye blodgivere');
     const recruitmentRisk = utilities.getRecruitmentRisk(recruitmentChange);
     const activeDonors = utilities.getLatestValue(statistics, 'Aktive blodgivere');
     const newDonors = utilities.getLatestValue(statistics, 'Nye blodgivere');

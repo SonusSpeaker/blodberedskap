@@ -85,20 +85,6 @@
     return ((recent - earlier) / earlier) * 100;
   }
 
-  function calculateRecruitmentLoss(statisticsRecord) {
-    const recent = getYearValue(statisticsRecord, 'Nye blodgivere', comparisonYears.baselineYear);
-    const earlier = getYearValue(statisticsRecord, 'Nye blodgivere', comparisonYears.comparisonYear);
-    if (earlier === null || recent === null) return null;
-    return earlier - recent;
-  }
-
-  function calculateDonorLoss(statisticsRecord) {
-    const recent = getYearValue(statisticsRecord, 'Aktive blodgivere', comparisonYears.baselineYear);
-    const earlier = getYearValue(statisticsRecord, 'Aktive blodgivere', comparisonYears.comparisonYear);
-    if (earlier === null || recent === null) return null;
-    return earlier - recent;
-  }
-
   function calculateStatisticChange(statisticsRecord, statistic) {
     const recent = getYearValue(statisticsRecord, statistic, comparisonYears.baselineYear);
     const earlier = getYearValue(statisticsRecord, statistic, comparisonYears.comparisonYear);
@@ -202,8 +188,7 @@
   window.APP_UTILS = Object.freeze({
     formatNumber, formatLitres, formatBloodVolume, formatPercentage, createSlug,
     formatChange, getYearValue, getSeries, getLatestValue, mergeStatistics,
-    calculateRecruitmentChange, calculateRecruitmentLoss, calculateDonorLoss,
-    calculateStatisticChange, getChangeLabel, getRecruitmentRisk,
+    calculateRecruitmentChange, calculateStatisticChange, getChangeLabel, getRecruitmentRisk,
     createRecruitmentThresholdDescription, createAverageStatistics, formatMeasurement
   });
 })();
