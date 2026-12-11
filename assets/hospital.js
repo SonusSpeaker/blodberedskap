@@ -64,17 +64,6 @@
       : selectedProfile.role;
     getElement('hospital-breadcrumb').textContent = selectedProfile.name;
 
-    if (selectedProfile.type === 'hospital' && selectedProfile.usesHealthFacilityStatistics) {
-      getElement('profile-type-label').textContent = selectedProfile.healthFacilityMemberCount > 1
-        ? `Statistikk rapporteres samlet for ${selectedProfile.healthFacilityName} – tallene gjelder hele helseforetaket.`
-        : `Statistikk rapporteres for ${selectedProfile.healthFacilityName}, som har ett traumesykehus i oversikten.`;
-    } else {
-      getElement('profile-type-label').textContent = selectedProfile.type === 'national'
-        ? 'Nasjonale tall'
-        : selectedProfile.type === 'average'
-          ? 'Gjennomsnitt basert på unike rapporterende enheter'
-          : 'Sykehustall';
-    }
 
     const recruitmentChange = utilities.calculateRecruitmentChange(profileStatistics);
     const recruitmentLoss = utilities.calculateRecruitmentLoss(profileStatistics);
@@ -97,16 +86,10 @@
     const activeDonors = utilities.getLatestValue(profileStatistics, 'Aktive blodgivere');
     const newDonors = utilities.getLatestValue(profileStatistics, 'Nye blodgivere');
     const collectedBlood = utilities.getLatestValue(profileStatistics, 'Tappingsvolum');
-    getElement('h-kpi-active').textContent = activeDonors ? utilities.formatNumber(activeDonors.value) : '–';
-    getElement('h-kpi-active-note').textContent = activeDonors ? `År ${activeDonors.year} · personer` : 'Ingen data';
-    getElement('h-kpi-new').textContent = newDonors ? utilities.formatNumber(newDonors.value) : '–';
-    getElement('h-kpi-new-note').textContent = newDonors ? `År ${newDonors.year} · personer` : 'Ingen data';
-    getElement('h-kpi-recruitment-loss-label').textContent = utilities.getChangeLabel(recruitmentLoss, 'nye blodgivere');
-    getElement('h-kpi-recruitment-loss').textContent = recruitmentLoss === null ? '–' : utilities.formatNumber(Math.abs(recruitmentLoss));
-    getElement('h-kpi-recruitment-loss-note').textContent = `${configuration.comparisonYears.baselineYear} sammenliknet med ${configuration.comparisonYears.comparisonYear}`;
-    getElement('h-kpi-donor-loss-label').textContent = utilities.getChangeLabel(donorLoss, 'aktive blodgivere');
-    getElement('h-kpi-donor-loss').textContent = donorLoss === null ? '–' : utilities.formatNumber(Math.abs(donorLoss));
-    getElement('h-kpi-donor-loss-note').textContent = `${configuration.comparisonYears.baselineYear} sammenliknet med ${configuration.comparisonYears.comparisonYear}`;
+    getElement('h-kpi-active').textContent = activeDonors ? `${utilities.formatNumber(activeDonors.value)} (${utilities.formatChange(donorLoss)})` : '–';
+    getElement('h-kpi-active-note').textContent = activeDonors ? `År ${configuration.comparisonYears.baselineYear} (endring siden ${configuration.comparisonYears.comparisonYear}) · personer` : 'Ingen data';
+    getElement('h-kpi-new').textContent = newDonors ? `${utilities.formatNumber(newDonors.value)} (${utilities.formatChange(recruitmentLoss)})`: '–';
+    getElement('h-kpi-new-note').textContent = newDonors ? `År ${configuration.comparisonYears.baselineYear} (endring siden ${configuration.comparisonYears.comparisonYear})` : 'Ingen data';
     getElement('h-kpi-units').textContent = collectedBlood ? utilities.formatBloodVolume(collectedBlood.value) : '–';
     getElement('h-kpi-units').classList.add('kpi-blood-value');
     getElement('h-kpi-litres').textContent = collectedBlood ? `fullblodtappinger · ${collectedBlood.year}` : 'Ingen data';
@@ -164,10 +147,6 @@
       { canvasId: 'hCollectionChart', metricName: 'Tappingsvolum', label: 'fullblodtappinger', color: configuration.chartColors.collections }
     ].forEach(metric => createLineChart(metric.canvasId, metric.metricName, metric.label, metric.color));
 
-    const availableYears = ['Aktive blodgivere', 'Nye blodgivere', 'Tappingsvolum']
-      .flatMap(metric => Object.keys(profileStatistics[metric] || {}).map(Number))
-      .filter(Number.isFinite);
-    if (availableYears.length) getElement('data-period').textContent = `Dataperiode i denne profilen: ${Math.min(...availableYears)}–${Math.max(...availableYears)}.`;
   } catch (error) {
     console.error(error);
     getElement('hospital-title').textContent = 'Kunne ikke åpne statistikkprofilen';

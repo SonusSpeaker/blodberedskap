@@ -1,7 +1,7 @@
 html,
 body {
   background: var(--page-background);
-  color: var(--light-text-color);
+  color: var(--primary-text-color);
 }
 .site-header {
   background: var(--banner-background);
@@ -14,7 +14,7 @@ body {
   color: var(--light-text-color);
 }
 .brand-sub {
-  color: var(--banner-muted-text-color);
+  color: var(--light-text-color);
 }
 .nav-link:hover,
 .nav-button:hover,

@@ -12,31 +12,32 @@
   <main class="page-shell hospital-shell">
     <div class="breadcrumbs"><a href="./">Oversikt</a><span>/</span><span id="hospital-breadcrumb">Helseforetak</span></div>
     <section class="hospital-hero">
-      <div><div class="eyebrow">HELSEFORETAK OG REGIONER</div><h1 id="hospital-title">Laster statistikkprofil …</h1><p id="hospital-subtitle" class="hero-copy"></p><p id="profile-type-label" class="profile-type-label">Statistikkprofil</p></div>
+      <div><h1 id="hospital-title">Laster statistikkprofil …</h1><p id="hospital-subtitle" class="hero-copy"></p></div>
       <div class="hospital-hero-controls">
         <div id="hospital-risk" class="risk-pill risk-unknown"><span>Ukjent</span></div>
       </div>
     </section>
+    <div class="section-heading">
+      <h2>Statistikkoppsummering</h2>
+    </div>
     <section class="hospital-list-card" aria-labelledby="healthfacility-list-title">
       <div class="hospital-list-heading"><div><h2 id="healthfacility-list-title">Sykehus i helseforetaket</h2></div><span class="hospital-list-count"><strong id="healthfacility-hospital-count">–</strong><small>sykehus</small></span></div>
       <ul id="healthfacility-hospital-list" class="hospital-list"><li>Laster sykehus …</li></ul>
     </section>
     <section class="kpi-grid hospital-kpis">
-      <article class="kpi-card"><div class="kpi-label">Aktive blodgivere</div><div class="kpi-value" id="h-kpi-active">–</div><div class="kpi-note" id="h-kpi-active-note">Siste tilgjengelige år</div></article>
-      <article class="kpi-card"><div class="kpi-label">Nye blodgivere</div><div class="kpi-value" id="h-kpi-new">–</div><div class="kpi-note" id="h-kpi-new-note">Siste tilgjengelige år</div></article>
-      <article class="kpi-card"><div class="kpi-label" id="h-kpi-recruitment-loss-label">Endring i nye blodgivere</div><div class="kpi-value" id="h-kpi-recruitment-loss">–</div><div class="kpi-note" id="h-kpi-recruitment-loss-note">Sammenliknet med tidligere år</div></article>
-      <article class="kpi-card"><div class="kpi-label" id="h-kpi-donor-loss-label">Endring i aktive blodgivere</div><div class="kpi-value" id="h-kpi-donor-loss">–</div><div class="kpi-note" id="h-kpi-donor-loss-note">Sammenliknet med tidligere år</div></article>
+      <article class="kpi-card"><div class="kpi-label">Aktive blodgivere (endring)</div><div class="kpi-value" id="h-kpi-active">–</div><div class="kpi-note" id="h-kpi-active-note">Siste tilgjengelige år</div></article>
+      <article class="kpi-card"><div class="kpi-label">Nye blodgivere (endring)</div><div class="kpi-value" id="h-kpi-new">–</div><div class="kpi-note" id="h-kpi-new-note">Siste tilgjengelige år</div></article>
       <article class="kpi-card"><div class="kpi-label">Tappingsvolum</div><div class="kpi-value" id="h-kpi-units">–</div><div class="kpi-note" id="h-kpi-litres">Blodenheter / liter</div></article>
     </section>
     <section class="hospital-context-grid">
-      <article class="context-card beredskaps-card"><div class="chart-kicker">BEREDSKAPSSTATUS</div><h3 id="beredskap-value">Ukjent</h3><p id="beredskap-rule">Beregnes fra nye blodgivere i sammenligningsårene.</p></article>
-      <article class="context-card"><div class="chart-kicker">ENDRING I NYE BLODGIVERE</div><h3 id="recruitment-summary">–</h3><p id="recruitment-detail">Sammenligning av de valgte sammenligningsårene.</p></article>
-      <article class="context-card"><div class="chart-kicker">BEREDSKAPSNOTAT</div><h3 id="beredskapsnotat-value">Ikke oppgitt</h3><p>Oppgitt beredskapsinformasjon fra Direktoratet for medisinske produkter (DMP).</p></article>
-      <article class="context-card"><div class="chart-kicker">FORSYNINGSLINJE</div><h3 id="supply-line">Ikke oppgitt</h3><p id="supply-detail">Oppgitt forsyningslinje fra Direktoratet for medisinske produkter (DMP).</p></article>
+      <article class="context-card beredskaps-card"><div class="kpi-label">Beredskapsstatus</div><h3 id="beredskap-value">Ukjent</h3><p id="beredskap-rule">Beregnes fra nye blodgivere i sammenligningsårene.</p></article>
+      <article class="context-card"><div class="kpi-label">Endring i nye blodgivere</div><h3 id="recruitment-summary">–</h3><p id="recruitment-detail">Sammenligning av de valgte sammenligningsårene.</p></article>
+      <article class="context-card"><div class="kpi-label">Beredskapsnotat</div><h3 id="beredskapsnotat-value">Ikke oppgitt</h3><p>Oppgitt beredskapsinformasjon fra Direktoratet for medisinske produkter (DMP).</p></article>
+      <article class="context-card"><div class="kpi-label">Forsyningslinje</div><h3 id="supply-line">Ikke oppgitt</h3><p id="supply-detail">Oppgitt forsyningslinje fra Direktoratet for medisinske produkter (DMP).</p></article>
     </section>
-    <div class="section-heading hospital-stat-heading"><div><div class="eyebrow">HISTORISK UTVIKLING</div><h2>Statistikk for helseforetaket</h2></div><p class="section-note" id="data-period">Alle tilgjengelige år vises.</p></div>
-    <section class="chart-card" id="active-donors"><div class="chart-heading"><div><div class="chart-kicker">BLODIVERBASEN</div><h3>Aktive blodgivere</h3><p>Utvikling i antall aktive givere over tid.</p></div><span class="chart-unit">PERSONER</span></div><div class="chart-wrap"><canvas id="hActiveChart"></canvas><div class="chart-empty" data-empty="hActiveChart">Ingen historiske data.</div></div></section>
-    <section class="chart-card" id="new-donors"><div class="chart-heading"><div><div class="chart-kicker">REKRUTTERING</div><h3>Nye blodgivere</h3><p>Antall nye blodgivere per år.</p></div><span class="chart-unit">PERSONER</span></div><div class="chart-wrap"><canvas id="hNewChart"></canvas><div class="chart-empty" data-empty="hNewChart">Ingen historiske data.</div></div></section>
+    <div class="section-heading hospital-stat-heading"><div><h2>Statistikk for helseforetaket</h2></div></div>
+    <section class="chart-card" id="active-donors"><div class="chart-heading"><div><h3>Aktive blodgivere</h3><p>Utvikling i antall aktive givere over tid.</p></div><span class="chart-unit">PERSONER</span></div><div class="chart-wrap"><canvas id="hActiveChart"></canvas><div class="chart-empty" data-empty="hActiveChart">Ingen historiske data.</div></div></section>
+    <section class="chart-card" id="new-donors"><div class="chart-heading"><div><h3>Nye blodgivere</h3><p>Antall nye blodgivere per år.</p></div><span class="chart-unit">PERSONER</span></div><div class="chart-wrap"><canvas id="hNewChart"></canvas><div class="chart-empty" data-empty="hNewChart">Ingen historiske data.</div></div></section>
   <footer class="site-footer">
     <a href="./">← Tilbake til nasjonal oversikt</a><span>Kilde: <a href="https://www.helsedirektoratet.no/">Helsedirektoratet</a> og <a href="https://www.dmp.no/">Direktoratet for medisinske produkter</a><br>Grafikk: Ragnvall Bøifot<br>Illustrasjon: Reidar Hanssen</span>
   </footer>

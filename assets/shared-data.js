@@ -16,6 +16,11 @@
     return numberFormatter.format(value).replace(' ', '.').replace('−', '− ');
   }
 
+  function formatChange(value) {
+    const sign = value < 0 ? '−' : value > 0 ? '+' : '';
+    return `${sign}${numberFormatter.format(Math.abs(value)).replace('.', ',').replace(' ', '.')}`;
+  }
+
   function formatLitres(value) {
     return litreFormatter.format(value);
   }
@@ -92,6 +97,13 @@
     const earlier = getYearValue(statisticsRecord, 'Aktive blodgivere', comparisonYears.comparisonYear);
     if (earlier === null || recent === null) return null;
     return earlier - recent;
+  }
+
+  function calculateStatisticChange(statisticsRecord, statistic) {
+    const recent = getYearValue(statisticsRecord, statistic, comparisonYears.baselineYear);
+    const earlier = getYearValue(statisticsRecord, statistic, comparisonYears.comparisonYear);
+    if (earlier === null || recent === null) return null;
+    return recent - earlier
   }
 
   function getChangeLabel(loss, subject) {
@@ -189,9 +201,9 @@
 
   window.APP_UTILS = Object.freeze({
     formatNumber, formatLitres, formatBloodVolume, formatPercentage, createSlug,
-    getYearValue, getSeries, getLatestValue, mergeStatistics,
+    formatChange, getYearValue, getSeries, getLatestValue, mergeStatistics,
     calculateRecruitmentChange, calculateRecruitmentLoss, calculateDonorLoss,
-    getChangeLabel, getRecruitmentRisk, createRecruitmentThresholdDescription,
-    createAverageStatistics, formatMeasurement
+    calculateStatisticChange, getChangeLabel, getRecruitmentRisk,
+    createRecruitmentThresholdDescription, createAverageStatistics, formatMeasurement
   });
 })();
