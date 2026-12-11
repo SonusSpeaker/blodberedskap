@@ -66,8 +66,8 @@
 
 
     const recruitmentChange = utilities.calculateRecruitmentChange(profileStatistics);
-    const recruitmentLoss = utilities.calculateRecruitmentLoss(profileStatistics);
-    const donorLoss = utilities.calculateDonorLoss(profileStatistics);
+    const recruitmentLoss = utilities.calculateStatisticChange(profileStatistics, 'Nye blodgivere');
+    const donorLoss = utilities.calculateStatisticChange(profileStatistics, 'Aktive blodgivere');
     const recruitmentRisk = utilities.getRecruitmentRisk(recruitmentChange);
     const riskElement = getElement('hospital-risk');
     riskElement.className = `risk-pill risk-${recruitmentRisk.key}`;
