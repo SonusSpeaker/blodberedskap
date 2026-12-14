@@ -199,10 +199,10 @@
         datasets: [{
           data: rows.map(row => row.value),
           backgroundColor: rows.map(row => {
-            const decline = personMode ? row.value > 0 : row.value < 0;
-            const growth = personMode ? row.value < 0 : row.value > 0;
-            return decline ? configuration.chartColors.negativeRecruitment
-              : growth ? configuration.chartColors.positiveRecruitment : configuration.chartColors.neutralRecruitment;
+            const growth = row.value > 0;
+            const decline = row.value < 0;
+            return growth ? configuration.chartColors.positiveRecruitment
+              : decline ? configuration.chartColors.negativeRecruitment : configuration.chartColors.neutralRecruitment;
           }),
           borderRadius: 4,
           barThickness: personMode ? 6 : undefined,
@@ -219,10 +219,10 @@
             backgroundColor: configuration.chartAppearance.tooltipBackground,
             callbacks: {
               title: tooltipItems => personMode
-                ? `${utilities.formatNumber(Math.abs(tooltipItems[0]?.raw ?? 0))} personer`
+                ? `${utilities.formatChange(tooltipItems[0]?.raw ?? 0)} personer`
                 : utilities.formatPercentage(tooltipItems[0]?.raw ?? 0),
               label: tooltipContext => personMode
-                ? `${tooltipContext.label}: ${tooltipContext.raw > 0 ? 'færre rekrutter' : tooltipContext.raw < 0 ? 'flere rekrutter' : 'uendret'}`
+                ? `${tooltipContext.label}: ${tooltipContext.raw > 0 ? 'flere rekrutter' : tooltipContext.raw < 0 ? 'færre rekrutter' : 'uendret'}`
                 : tooltipContext.label
             }
           }
