@@ -102,10 +102,6 @@
         </a>
         <nav class="nav-links" aria-label="Hovedmeny">
           <a class="nav-link ${pageName === 'home' ? 'active' : ''}" href="./">Hjem</a>
-          <div class="nav-dropdown">
-            <button class="nav-button" id="stats-menu-button" type="button" aria-expanded="false">Statistikker</button>
-            <div class="nav-menu" id="stats-menu" hidden>${statisticsNavigationItems.map(statistic => `<a href="${pageName === 'about' ? `./#${statistic.id}` : `#${statistic.id}`}" data-statistic-id="${statistic.id}">${statistic.title}</a>`).join('')}</div>
-          </div>
           <a class="nav-link ${pageName === 'about' ? 'active' : ''}" href="./about.html">Om prosjektet</a>
         </nav>
         <div class="nav-search-wrap">
