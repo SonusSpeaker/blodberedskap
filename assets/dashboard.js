@@ -180,7 +180,7 @@
         : utilities.calculateStatisticChange(record.statistics, 'Nye blodgivere');
       return { name: record.name, value };
     }).filter(row => row.value !== null)
-      .sort((first, second) => mode === 'percentage' ? first.value - second.value : second.value - first.value);
+      .sort((first, second) => second.value - first.value);
 
     if (recruitmentComparisonChart) {
       recruitmentComparisonChart.destroy();
