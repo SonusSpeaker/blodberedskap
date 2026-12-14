@@ -6,6 +6,17 @@
   const getElement = elementId => document.getElementById(elementId);
   const profileId = new URLSearchParams(window.location.search).get('id');
   await window.EXTERNAL_DEPENDENCIES_READY;
+  
+  function escapeHtml(str) {
+  const map = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  };
+  return String(str).replace(/[&<>"']/g, (ch) => map[ch]);
+}
 
   try {
     const response = await fetch(configuration.data.statisticsDatasetUrl, { cache: 'no-store' });
@@ -45,8 +56,8 @@
     const hospitalList = getElement('healthfacility-hospital-list');
     hospitalList.innerHTML = memberHospitals.length
       ? memberHospitals.map(hospital => `
-          <li><a href="./hospital.html?id=${encodeURIComponent(hospital.id)}">${window.escapeHtml(hospital.Navn)}</a>
-            <span>${window.escapeHtml(hospital['Beredskapsfunksjon'] || 'Sykehus')}</span></li>`).join('')
+          <li><a href="./hospital.html?id=${encodeURIComponent(hospital.id)}">${escapeHtml(hospital.Navn)}</a>
+            <span>${escapeHtml(hospital['Beredskapsfunksjon'] || 'Sykehus')}</span></li>`).join('')
       : '<li>Ingen sykehus er oppført.</li>';
     getElement('healthfacility-hospital-count').textContent = String(memberHospitals.length);
     getElement('healthfacility-list-title').textContent = isRegion ? 'Sykehus i regionen' : 'Sykehus i helseforetaket';
