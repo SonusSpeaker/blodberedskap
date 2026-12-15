@@ -89,7 +89,7 @@
     getElement('h-kpi-new-note').textContent = newDonors ? `År ${configuration.comparisonYears.baselineYear} (endring siden ${configuration.comparisonYears.comparisonYear}) · personer` : 'Ingen data';
     getElement('h-kpi-units').textContent = collectedBlood ? utilities.formatBloodVolume(collectedBlood.value) : '–';
     getElement('h-kpi-units').classList.add('kpi-blood-value');
-    getElement('h-kpi-litres').textContent = collectedBlood ? `fullblodtappinger · ${collectedBlood.year}` : 'Ingen data';
+    getElement('h-kpi-litres').textContent = collectedBlood ? `År ${collectedBlood.year} · enheter fullblod` : 'Ingen data';
 
     function createLineChart(canvasId, metricName, metricLabel, lineColor) {
       const canvas = getElement(canvasId);

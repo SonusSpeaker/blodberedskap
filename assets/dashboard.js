@@ -94,7 +94,7 @@
     getElement('kpi-new-note').textContent = newDonors ? `År ${configuration.comparisonYears.baselineYear} (endring siden ${configuration.comparisonYears.comparisonYear}) · personer` : 'Ingen data';
     getElement('kpi-units').textContent = collectedBlood ? utilities.formatBloodVolume(collectedBlood.value) : '–';
     getElement('kpi-units').classList.add('kpi-blood-value');
-    getElement('kpi-litres').textContent = collectedBlood ? `fullblodtappinger · ${collectedBlood.year}` : 'Ingen data';
+    getElement('kpi-litres').textContent = collectedBlood ? `År ${collectedBlood.year} · enheter fullblod` : 'Ingen data';
     getElement('national-risk').textContent = recruitmentChange === null
       ? 'Ukjent'
       : `${utilities.formatPercentage(recruitmentChange)} · ${recruitmentRisk.label}`;
