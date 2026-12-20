@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="no">
+    <head>
+        <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#31030a">
+        <title>Helseforetak – Blodberedskap Norge</title>
+        <link rel="stylesheet" href="./assets/styles.css">
+        <style>
+            body {
+            background-color: rgba(0, 0, 8, 0);
+            }
+        </style>
+    </head>
+    <body>
+        <div>
+            <a href="https://www.fremover.no/vis/tema/nar-blodet-tar-slutt">
+                <img
+                    src="./assets/logo.png"
+                    title="Sjekk ditt sykehus"
+                    alt="Bloddråpe, hyperlink til 'når blodet tar slutt'"
+                    onload="this.style.height = this.style.width = 128 + `px`"
+                    onmouseenter="this.style.transform=`scale(1.6)`"
+                    onmouseout="this.style.transform=`scale(1)`"
+                    style="display: inline-block; transition: transform 0.2s ease-out;"
+                >
+                <div>
+                    Sjekk ditt sykehus
+                </div>
+            </a>
+        </div>
+    <script>
+    const sendHeight = () =>
+        parent.postMessage(
+        { type: 'amedia:mnemonic-iframe-resize', value: document.documentElement.scrollHeight },
+        '*'
+        );
+    new ResizeObserver(sendHeight).observe(document.documentElement);
+    </script>
+    </body>
+</html>
